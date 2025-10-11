@@ -19,9 +19,21 @@
     <div>
         <div id="right"></div>
     </div>
+    <h3>Fixed Right (200px Offset)</h3>
+    <div>
+        <div id="right-offset"></div>
+    </div>
     <h3>Centred</h3>
     <div>
         <div id="centred"></div>
+    </div>
+    <h3>Centred (200px Offset)</h3>
+    <div>
+        <div id="centred-offset"></div>
+    </div>
+    <h3>Centred (-25% Offset)</h3>
+    <div>
+        <div id="centred-offset-percentage"></div>
     </div>
     <h3>Absolute</h3>
     <div>
@@ -29,21 +41,31 @@
     </div>
 
     <h2>Scaling Options Width</h2>
+    <h3>25% Left (2 implemented for reference)</h3>
+    <div>
+        <div id="left-scaling"></div>
+        <div id="left-scaling-2" style="background-color: rgb(82, 114, 209);"></div>
+    </div>
+    <h3>25% Right (2 implemented for reference)</h3>
+    <div>
+        <div id="right-scaling"></div>
+        <div id="right-scaling-2" style="background-color: red;"></div>
+    </div>
     <h3>Centred</h3>
-    <div></div>
-    <h3>Left</h3>
-    <div></div>
-    <h3>Right</h3>
-    <div></div>
+    <div>
+        <div id="centred-scaling"></div>
+    </div>
     <h3>Absolute</h3>
-    <div></div>
+    <div>
+        <div id="absolute-scaling"></div>
+    </div>
 
     <h2>Scaling Options Height</h2>
-    <h3>Centred</h3>
-    <div></div>
     <h3>Top</h3>
     <div></div>
     <h3>Bottom</h3>
+    <div></div>
+    <h3>Centred</h3>
     <div></div>
     <h3>Absolute</h3>
     <div></div>
@@ -52,8 +74,33 @@
 
 <script>
     document.addEventListener("DOMContentLoaded", (event) => {
-        new Positioning(document.querySelector('#left'), PositioningOptions.LEFT, { distance: '50px' })
-        new Positioning(document.querySelector('#right'), PositioningOptions.RIGHT, { distance: '50px' })
-        new Positioning(document.querySelector('#centred'), PositioningOptions.CENTRE, { distance: '-200px' })
+        // Alignment Examples
+        new Positioning(document.querySelector('#left'), PositioningOptions.LEFT)
+        new Positioning(document.querySelector('#right'), PositioningOptions.RIGHT)
+        new Positioning(document.querySelector('#right-offset'), PositioningOptions.RIGHT, { distance: '200px' })
+        new Positioning(document.querySelector('#centred'), PositioningOptions.CENTRE)
+        new Positioning(document.querySelector('#centred-offset'), PositioningOptions.CENTRE, { distance: '200px' })
+        new Positioning(document.querySelector('#centred-offset-percentage'), PositioningOptions.CENTRE, { distancePercentage: -25 })
+        new Positioning(document.querySelector('#absolute'), PositioningOptions.ABSOLUTE)
+
+        // Width Scaling Left Examples
+        new Positioning(document.querySelector('#left-scaling'), PositioningOptions.LEFT)        
+        new WidthScaling(document.querySelector('#left-scaling'), WidthScalingOptions.LEFT, { scaleOfFree: 25 })
+        new Positioning(document.querySelector('#left-scaling-2'), PositioningOptions.LEFT, { distancePercentage: 25 })        
+        new WidthScaling(document.querySelector('#left-scaling-2'), WidthScalingOptions.LEFT, { scaleOfFree: 25 })
+
+        // Width Scaling Right Examples
+        new Positioning(document.querySelector('#right-scaling'), PositioningOptions.RIGHT)
+        new WidthScaling(document.querySelector('#right-scaling'), WidthScalingOptions.RIGHT, { scaleOfFree: 25 })
+        new Positioning(document.querySelector('#right-scaling-2'), PositioningOptions.RIGHT, { distancePercentage: 25 })
+        new WidthScaling(document.querySelector('#right-scaling-2'), WidthScalingOptions.RIGHT, { scaleOfFree: 25 })
+
+        // Centred Width Scaling Example
+        new Positioning(document.querySelector('#centred-scaling'), PositioningOptions.CENTRE)
+        new WidthScaling(document.querySelector('#centred-scaling'), WidthScalingOptions.CENTRE, { scaleOfFree: 50 })
+
+        // Absolute Width Scaling Example
+        new Positioning(document.querySelector('#absolute-scaling'), PositioningOptions.ABSOLUTE)
+        new WidthScaling(document.querySelector('#absolute-scaling'), WidthScalingOptions.ABSOLUTE, { scale: '300px' })
     });
 </script>
