@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <script src="positioning.js"></script>
+    <title>Absolute positioning Alignment Example</title>
+</head>
+<body>
+    <h1>Absolute positioning Alignment Example</h1>
+
+    <h2>Alignment Options</h2>
+    <h3>Fixed Left</h3>
+    <div>
+        <div id="left"></div>
+    </div>
+    <h3>Fixed Right</h3>
+    <div>
+        <div id="right"></div>
+    </div>
+    <h3>Centred</h3>
+    <div>
+        <div id="centred"></div>
+    </div>
+    <h3>Absolute</h3>
+    <div>
+        <div id="absolute"></div>
+    </div>
+
+    <h2>Scaling Options Width</h2>
+    <h3>Centred</h3>
+    <div></div>
+    <h3>Left</h3>
+    <div></div>
+    <h3>Right</h3>
+    <div></div>
+    <h3>Absolute</h3>
+    <div></div>
+
+    <h2>Scaling Options Height</h2>
+    <h3>Centred</h3>
+    <div></div>
+    <h3>Top</h3>
+    <div></div>
+    <h3>Bottom</h3>
+    <div></div>
+    <h3>Absolute</h3>
+    <div></div>
+</body>
+</html>
+
+<script>
+    document.addEventListener("DOMContentLoaded", (event) => {
+        new Positioning(document.querySelector('#left'), PositioningOptions.LEFT, { distance: '50px' })
+        new Positioning(document.querySelector('#right'), PositioningOptions.RIGHT, { distance: '50px' })
+        new Positioning(document.querySelector('#centred'), PositioningOptions.CENTRE, { distance: '-200px' })
+    });
+</script>
